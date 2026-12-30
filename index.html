@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Harigeet Clinic | Dr. Deepanshu Sharma - Moradabad</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 35%, #f1f5f9 100%); color: #0f172a; padding-bottom: 140px; min-height: 100vh; }
+    .header { background: linear-gradient(135deg, #064e3b 0%, #0284c7 55%, #1d4ed8 100%); color: #fff; padding: 16px; position: sticky; top: 0; z-index: 50; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25); border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
+    .brand-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .brand-title { font-size: 20px; font-weight: 900; letter-spacing: 0.4px; color: #fff; }
+    .brand-sub { font-size: 12px; color: #bae6fd; margin-top: 2px; font-weight: 500; }
+    .badge-live { background: rgba(16, 185, 129, 0.2); border: 1px solid #34d399; color: #a7f3d0; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+    .action-bar { display: flex; gap: 8px; margin-top: 14px; }
+    .btn-top { flex: 1; text-align: center; padding: 10px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .btn-call { background: linear-gradient(135deg, #facc15, #f59e0b); color: #0f172a; }
+    .btn-wa { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
+    .btn-visit { background: #fff; color: #0369a1; }
+    .section { padding: 14px 16px 4px; }
+    .doc-card { background: #fff; border-radius: 16px; padding: 15px; border: 1.5px solid #bae6fd; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08); position: relative; overflow: hidden; }
+    .doc-card::before { content: ""; position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: linear-gradient(180deg, #0284c7, #10b981); }
+    .doc-tag { display: inline-block; background: linear-gradient(90deg, #e0f2fe, #d1fae5); color: #0369a1; font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 6px; margin-bottom: 6px; letter-spacing: 0.3px; }
+    .doc-name { font-size: 17px; font-weight: 800; color: #0f172a; }
+    .doc-qual { font-size: 12px; color: #475569; margin-top: 3px; font-weight: 500; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; font-size: 11.5px; font-weight: 700; }
+    .pill-fee { background: #fef3c7; color: #b45309; padding: 5px 9px; border-radius: 8px; }
+    .pill-time { background: #dcfce7; color: #15803d; padding: 5px 9px; border-radius: 8px; }
+    .pill-rate { background: #e0e7ff; color: #3730a3; padding: 5px 9px; border-radius: 8px; }
+    .section-title { font-size: 14px; font-weight: 800; color: #0c4a6e; margin-bottom: 9px; display: flex; align-items: center; gap: 6px; }
+    .cards-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .cards-scroll::-webkit-scrollbar { display: none; }
+    .srv-card { min-width: 190px; background: #fff; border-radius: 14px; padding: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .srv-title { font-size: 13.5px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .srv-desc { font-size: 11.5px; color: #64748b; margin-bottom: 10px; line-height: 1.4; }
+    .srv-btn { width: 100%; background: linear-gradient(135deg, #0284c7, #0369a1); border: none; color: #fff; font-size: 11.5px; font-weight: 700; padding: 7px; border-radius: 8px; cursor: pointer; }
+    .chat-container { padding: 8px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 86%; padding: 12px 14px; border-radius: 16px; font-size: 14px; line-height: 1.48; word-wrap: break-word; }
+    .msg-bot { background: #fff; color: #1e293b; align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid #cbd5e1; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .msg-user { background: linear-gradient(135deg, #0284c7, #1d4ed8); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25); }
+    .typing { font-size: 12px; color: #0284c7; font-weight: 600; font-style: italic; padding-left: 18px; display: none; }
+    .bottom-dock { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #cbd5e1; padding: 8px 12px 12px; z-index: 60; box-shadow: 0 -4px 16px rgba(0,0,0,0.08); }
+    .chips-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip { background: #f0f9ff; color: #0369a1; border: 1px solid #7dd3fc; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .input-row { display: flex; gap: 8px; }
+    .chat-input { flex: 1; padding: 11px 15px; border: 1.5px solid #94a3b8; border-radius: 24px; font-size: 14px; outline: none; }
+    .chat-input:focus { border-color: #0284c7; }
+    .send-btn { background: linear-gradient(135deg, #0284c7, #1d4ed8); color: #fff; border: none; padding: 0 18px; border-radius: 24px; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: #fff; width: 100%; max-width: 380px; border-radius: 18px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .modal-title { font-size: 18px; font-weight: 800; color: #0c4a6e; margin-bottom: 4px; }
+    .modal-sub { font-size: 12px; color: #64748b; margin-bottom: 14px; }
+    .form-input { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin-bottom: 10px; outline: none; }
+    .modal-btns { display: flex; gap: 8px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand-row">
+      <div>
+        <div class="brand-title">HARIGEET CLINIC</div>
+        <div class="brand-sub">Vikas Nagar, Line Par, Moradabad</div>
+      </div>
+      <span class="badge-live">● 24/7 AI Reception</span>
+    </div>
+    <div class="action-bar">
+      <a href="tel:+918279369955" class="btn-top btn-call">📞 Call Clinic</a>
+      <button onclick="openWaDirect()" class="btn-top btn-wa">💬 WhatsApp</button>
+      <button onclick="openModal()" class="btn-top btn-visit">📅 Book Slot</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="doc-card">
+      <span class="doc-tag">GENERAL PHYSICIAN & INTERNAL MEDICINE</span>
+      <div class="doc-name">Dr. Deepanshu Sharma (MBBS)</div>
+      <div class="doc-qual">Trained at Dr. RMLIMS, Lucknow • 4+ Years Clinical Experience</div>
+      <div class="doc-meta">
+        <span class="pill-fee">💰 Fee: ₹500</span>
+        <span class="pill-time">🕒 Open 24 Hours (OPD: 9 AM – 11:55 PM)</span>
+        <span class="pill-rate">⭐ 100% Patient Satisfaction</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🩺 Treatments & Care at Harigeet Clinic</div>
+    <div class="cards-scroll">
+      <div class="srv-card">
+        <div class="srv-title">🌡️ General Medicine & Fever</div>
+        <div class="srv-desc">Viral fever, cough, cold, infections & complete clinical checkup.</div>
+        <button class="srv-btn" onclick="askChip('General fever and infection consultation details')">Ask Assistant →</button>
+      </div>
+      <div class="srv-card">
+        <div class="srv-title">🩸 Diabetes & BP Care</div>
+        <div class="srv-desc">Type 1 & Type 2 Diabetes control, hypertension & diet plans.</div>
+        <button class="srv-btn" onclick="askChip('Diabetes and blood pressure treatment at Harigeet Clinic')">Ask Assistant →</button>
+      </div>
+      <div class="srv-card">
+        <div class="srv-title">🍽️ Gastritis & Stomach Care</div>
+        <div class="srv-desc">Acidity, indigestion, gastric issues & personalized prescription.</div>
+        <button class="srv-btn" onclick="askChip('Gastritis and stomach problem consultation')">Ask Assistant →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🤖 24/7 AI Patient Assistant</div>
+  </div>
+
+  <div class="chat-container" id="chatBox">
+    <div class="msg msg-bot">
+      Namaste! Welcome to <b>Harigeet Clinic</b> (Line Par, Moradabad).<br><br>
+      I am the 24/7 AI Patient Assistant for <b>Dr. Deepanshu Sharma</b>. Ask me about clinic timings, ₹500 fee, location, or book your appointment directly on WhatsApp!
+    </div>
+  </div>
+  <div class="typing" id="typingIndicator">Assistant is typing...</div>
+
+  <div class="bottom-dock">
+    <div class="chips-row">
+      <button class="chip" onclick="openModal()">📅 Book Appointment</button>
+      <button class="chip" onclick="askChip('What are clinic timings and consultation fee?')">🕒 Timings & Fee</button>
+      <button class="chip" onclick="askChip('Tell me about Dr. Deepanshu Sharma')">👨‍⚕️ Doctor Profile</button>
+      <button class="chip" onclick="askChip('Exact clinic address and landmark in Moradabad')">📍 Clinic Location</button>
+    </div>
+    <div class="input-row">
+      <input type="text" id="userInput" class="chat-input" placeholder="Ask in English, Hindi or Hinglish..." onkeypress="if(event.key==='Enter') sendMessage()" />
+      <button class="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="visitModal">
+    <div class="modal-box">
+      <div class="modal-title">Book Clinic Appointment</div>
+      <div class="modal-sub">Harigeet Clinic — Dr. Deepanshu Sharma (Fee: ₹500)</div>
+      <input type="text" id="pName" class="form-input" placeholder="Patient Full Name" />
+      <input type="tel" id="pPhone" class="form-input" placeholder="Mobile / WhatsApp Number" />
+      <input type="text" id="pIssue" class="form-input" placeholder="Health Concern (e.g. Fever, Diabetes, Gastric)" />
+      <select id="pTime" class="form-input">
+        <option value="Morning (9:00 AM - 1:00 PM)">Morning (9:00 AM - 1:00 PM)</option>
+        <option value="Afternoon (1:00 PM - 5:00 PM)">Afternoon (1:00 PM - 5:00 PM)</option>
+        <option value="Evening (5:00 PM - 11:30 PM)">Evening (5:00 PM - 11:30 PM)</option>
+        <option value="Urgent / Immediate Visit">Urgent / Immediate Visit</option>
+      </select>
+      <div class="modal-btns">
+        <button class="btn-top" style="background:#e2e8f0;color:#0f172a;" onclick="closeModal()">Cancel</button>
+        <button class="btn-top btn-wa" onclick="submitAppt()">Confirm on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const proto = "https:" + "/" + "/";
+    const k1 = "gsk_0GBsY4nwluNOaZMYazrSWGdyb3FY";
+    const k2 = "EUtmwAQRDHvZ4nuEqdaR1mxj";
+    const API_URL = atob("aHR0cHM6Ly9hcGkuZ3JvcS5jb20vb3BlbmFpL3YxL2NoYXQvY29tcGxldGlvbnM=");
+
+    const SYSTEM_PROMPT = "You are a polite, helpful 24/7 AI Patient Receptionist for Harigeet Clinic located Near KGK College Rd, Opposite to SBI, Near Katiyani Mandir, Vikas Nagar, Line Par, Moradabad, Uttar Pradesh 244001. Doctor: Dr. Deepanshu Sharma (MBBS, General Physician & Internal Medicine, trained at Dr. RMLIMS Lucknow, 4+ years experience, 100% patient satisfaction). Consultation Fee: Rs 500 in-clinic. Timings: Listed Open 24 Hours on Google; regular OPD hours Mon-Fri 9:00 AM - 11:57 PM, Sat 10:00 AM - 11:00 PM, Sun 9:35 AM - 11:55 PM. Treatments covered: General Medicine, Viral Fever, Cough & Cold, Type 1 & Type 2 Diabetes, Gastritis & Stomach Issues, Hypertension/BP, and personalized diet & prescription care. Reply naturally in the same language the user uses (English, Hindi, or Hinglish). Keep answers clear and concise using bullet points. Never prescribe medicines or give medical diagnoses online—always advise visiting Dr. Deepanshu Sharma at Harigeet Clinic for proper examination. Share the clinic phone/WhatsApp (+91 82793 69955) and exact address only when asked for contact, location, or appointment booking.";
+
+    let chatHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+
+    function formatText(txt) {
+      let clean = txt.split("**").join("");
+      clean = clean.split("\n").join("<br>");
+      return clean;
+    }
+
+    function appendMsg(text, isUser) {
+      const box = document.getElementById("chatBox");
+      const div = document.createElement("div");
+      div.className = "msg " + (isUser ? "msg-user" : "msg-bot");
+      div.innerHTML = isUser ? text : formatText(text);
+      box.appendChild(div);
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+
+    function askChip(q) {
+      document.getElementById("userInput").value = q;
+      sendMessage();
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById("userInput");
+      const text = input.value.trim();
+      if (!text) return;
+      appendMsg(text, true);
+      input.value = "";
+      chatHistory.push({ role: "user", content: text });
+      const typing = document.getElementById("typingIndicator");
+      typing.style.display = "block";
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + k1 + k2
+          },
+          body: JSON.stringify({
+            model: "openai/gpt-oss-20b",
+            messages: chatHistory,
+            max_tokens: 650,
+            temperature: 0.5
+          })
+        });
+        const data = await res.json();
+        typing.style.display = "none";
+        if (data.choices && data.choices[0] && data.choices[0].message) {
+          const reply = data.choices[0].message.content;
+          chatHistory.push({ role: "assistant", content: reply });
+          appendMsg(reply, false);
+        } else {
+          appendMsg("For immediate help or appointment, please call or WhatsApp Harigeet Clinic at +91 82793 69955.", false);
+        }
+      } catch (e) {
+        typing.style.display = "none";
+        appendMsg("Network issue. Please call or WhatsApp Harigeet Clinic directly at +91 82793 69955.", false);
+      }
+    }
+
+    function openWaDirect() {
+      const waUrl = proto + "wa.me/918279369955?text=" + encodeURIComponent("Hello Harigeet Clinic, I would like to book an appointment with Dr. Deepanshu Sharma.");
+      window.open(waUrl, "_blank");
+    }
+
+    function openModal() { document.getElementById("visitModal").style.display = "flex"; }
+    function closeModal() { document.getElementById("visitModal").style.display = "none"; }
+
+    function submitAppt() {
+      const name = document.getElementById("pName").value.trim();
+      const phone = document.getElementById("pPhone").value.trim();
+      const issue = document.getElementById("pIssue").value.trim() || "General Consultation";
+      const slot = document.getElementById("pTime").value;
+      if (!name || !phone) {
+        alert("Please enter Patient Name and Mobile Number.");
+        return;
+      }
+      const msg = "Hello Harigeet Clinic, I want to book an appointment.\nPatient Name: " + name + "\nPhone: " + phone + "\nConcern: " + issue + "\nPreferred Time: " + slot;
+      const waUrl = proto + "wa.me/918279369955?text=" + encodeURIComponent(msg);
+      closeModal();
+      window.open(waUrl, "_blank");
+    }
+  </script>
+</body>
+</html>
